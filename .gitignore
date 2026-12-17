@@ -1,0 +1,13 @@
+# Originalfotos und Videos bleiben auf dem Laptop
+gizmo-fotos/
+
+# Backups aus der App nie hochladen
+Gizmo-Backup-*.json
+
+# Werkzeug- und Systemdateien
+.claude/
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+.DS_Store
