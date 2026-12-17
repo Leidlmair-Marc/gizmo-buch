@@ -2,6 +2,8 @@
 
 Ein digitales Erinnerungsbuch für Gizmo: erste Male, Tagebuch, Gewicht, Gesundheit, Lieblingsdinge und Erinnerungskarten zum Teilen. Eine Web-App zum Installieren auf dem iPhone, ohne Server und ohne Login. Alle Einträge und Fotos bleiben auf dem Gerät.
 
+**Adresse der App:** <https://leidlmair-marc.github.io/gizmo-buch/>
+
 ## Auf dem Windows-Laptop starten
 
 Im Projektordner:
@@ -20,11 +22,13 @@ Dann in Chrome <http://localhost:8000> öffnen. Beenden mit `Strg + C`.
 
 ## Für Larissa: so kommt Gizmo aufs iPhone
 
-Text für die Weihnachtskarte (daneben den QR-Code drucken):
+Text für die Weihnachtskarte (daneben den QR-Code `karte/qr-code.png` drucken):
+
+<img src="karte/qr-code.png" alt="QR-Code zur App" width="240">
 
 > **🎄 Dein Geschenk: Gizmos Erinnerungsbuch**
 >
-> 1. Scanne den Code mit der iPhone-Kamera und öffne die Seite in **Safari**.
+> 1. Scanne den Code mit der iPhone-Kamera und öffne die Seite in **Safari** (oder tippe dort `leidlmair-marc.github.io/gizmo-buch` ein).
 > 2. Such dir ein Icon aus.
 > 3. Tippe auf **Teilen** (falls nicht sichtbar, zuerst auf **•••**) → **Zum Home-Bildschirm** → **Hinzufügen**.
 > 4. Öffne Gizmo **immer über das neue Icon**.
@@ -39,7 +43,7 @@ python -m pip install pillow qrcode
 ```
 
 ```powershell
-python tools/make_assets.py https://DEIN-NAME.github.io/REPO-NAME/
+python tools/make_assets.py https://leidlmair-marc.github.io/gizmo-buch/
 ```
 
 Das erzeugt die Startbilder in `img/splash/` und den druckfertigen QR-Code `karte/qr-code.png` (mit Gizmo in der Mitte). Beides stammt aus `icons/foto-2-karton/icon-1024.png`. Vor dem Drucken einmal mit dem Handy scannen.
@@ -63,6 +67,12 @@ git commit -m "Beschreibe kurz die Änderung"
 
 ```powershell
 git push
+```
+
+Beim ersten Mal fragt Git eventuell nach der GitHub-Anmeldung. Bricht `git push` mit „RPC failed; HTTP 401“ ab (bei größeren Änderungen möglich), einmal Folgendes ausführen und erneut pushen:
+
+```powershell
+git config http.postBuffer 52428800
 ```
 
 Ein paar Minuten später zeigt die App beim Öffnen „Eine neue Version ist da“. Ein Tipp auf „Aktualisieren“ genügt.
